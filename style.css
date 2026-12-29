@@ -53,7 +53,8 @@
   --border: #2a3550;
   --muted: #a7b3ce;
   --ink: #f5f7ff;
-  --mint: #65f6cf;
+  --mint: #5de6c5;
+  --radius: 10px;
   --pink: #ff91ae;
   font: 500 16px/1.4 Outfit, sans-serif;
   color: var(--ink);
@@ -77,10 +78,10 @@ h1 {
   align-items: center;
   gap: 8px;
   margin-right: auto;
-  font: 900 1.85rem/1 Archivo, sans-serif;
-  letter-spacing: -.065em;
+  font: 900 1.65rem/1 Archivo, sans-serif;
+  letter-spacing: -.045em;
 }
-h2 { font-size: 1.27rem; letter-spacing: -.025em; line-height: 1.2; }
+h2 { font-size: 1.18rem; letter-spacing: -.015em; line-height: 1.2; }
 p, small, ol { line-height: 1.5; color: var(--muted); }
 small { display: block; margin-top: 8px; font-size: .9rem; }
 svg {
@@ -94,7 +95,7 @@ svg {
   flex: none;
 }
 .sprite { position: absolute; width: 0; height: 0; }
-h1 svg { width: 50px; height: 46px; }
+h1 svg { width: 40px; height: 34px; color: var(--mint); }
 button, input, textarea {
   font: inherit;
   color: inherit;
@@ -115,35 +116,35 @@ button {
   gap: 8px;
   font-weight: 650;
   min-height: 44px;
-  border-radius: 14px;
+  border-radius: 7px;
   transition: background-color .16s, transform .16s, filter .16s;
 }
 @media (hover: hover) {
   button:enabled:hover { filter: brightness(1.2); }
   .tile:hover { transform: translateY(-2px); }
 }
-button:enabled:active { transform: scale(.96); }
+button:enabled:active { transform: scale(.985); }
 button:disabled { opacity: .35; cursor: default; }
 :focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
 .primary, .secondary {
   width: 100%;
   min-height: 58px;
   padding: 12px;
-  font-size: 1.15rem;
-  font-weight: 750;
-  border-radius: 18px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  border-radius: var(--radius);
 }
 .primary {
-  background: linear-gradient(110deg, #72f9c9, #47e5d5);
+  background: var(--mint);
   color: #04282b;
-  box-shadow: inset 0 -4px 0 #28bea9, 0 6px 24px #36fcd31c;
   gap: 12px;
 }
 .primary svg { stroke-width: 2.6; }
-.secondary, .stepper button { background: #2b3856; }
+.secondary, .stepper button { background: #25304a; }
 .link { color: var(--mint); gap: 4px; padding: 0 3px; }
 .link svg { width: 18px; stroke-width: 2.5; }
-.icon { width: 44px; border-radius: 50%; color: #c4cee4; background: #23304b; }
+.icon { width: 44px; color: #c4cee4; }
+.icon:hover, .icon:active { background: #23304b; }
 header, .section-title, label, .stepper, .saved-category-item {
   display: flex;
   align-items: center;
@@ -154,7 +155,7 @@ header, .section-title, label, .stepper, .saved-category-item {
 .surface, .tile, dialog {
   background: var(--panel);
   border: 1px solid var(--border);
-  border-radius: 20px;
+  border-radius: var(--radius);
 }
 .counts, #categorySelect { display: grid; gap: 12px; }
 .counts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -181,26 +182,21 @@ input::-webkit-inner-spin-button, input::-webkit-outer-spin-button { appearance:
   position: relative;
   flex-direction: column;
   gap: 7px;
-  border-radius: 17px;
   padding: 14px 3px 11px;
   font-size: .94rem;
   line-height: 1.2;
-  background: linear-gradient(155deg, var(--tint, #234348), #151e33 90%);
-  border-color: #ffffff19;
+  background: linear-gradient(155deg, color-mix(in srgb, var(--tint, #234348) 45%, var(--panel)), var(--panel));
   overflow-wrap: anywhere;
 }
-.tile img { width: 50px; height: 50px; filter: drop-shadow(0 3px 2px #0002); }
+.tile img { width: 44px; height: 44px; }
 .tile[aria-pressed=true] {
   border-color: var(--mint);
-  background: linear-gradient(145deg, #1d514f, #15333f);
-  box-shadow: inset 0 0 0 1px var(--mint);
+  background: #16373f;
   color: var(--mint);
 }
 .tile svg {
   display: none;
-  background: var(--mint);
-  color: #083335;
-  border-radius: 50%;
+  color: var(--mint);
   position: absolute;
   width: 18px;
   height: 18px;
@@ -259,7 +255,7 @@ dialog .link { width: 100%; margin-top: 6px; }
 input[type=text], textarea {
   width: 100%;
   padding: 11px;
-  border-radius: 12px;
+  border-radius: 7px;
   border: 1px solid #455271;
   background: var(--bg);
   resize: vertical;
@@ -272,7 +268,7 @@ input[type=text], textarea {
   align-items: center;
   max-width: 100%;
   padding-left: 12px;
-  border-radius: 18px;
+  border-radius: 7px;
   background: #243856;
   overflow-wrap: anywhere;
 }
@@ -294,10 +290,9 @@ input[type=text], textarea {
   gap: 16px;
   padding: 32px 22px 22px;
   text-align: center;
-  border-radius: 30px;
+  border-radius: 14px;
   border: 1px solid #364565;
-  background: radial-gradient(ellipse at top, #25385d, #151e34 68%);
-  box-shadow: 0 14px 36px #0003;
+  background: linear-gradient(#1b2945, #151e34 68%);
   overflow-wrap: anywhere;
   animation: arrive .22s ease-out;
 }
@@ -318,21 +313,18 @@ input[type=text], textarea {
   width: 136px;
   height: 136px;
   margin: auto 0 6px;
-  background: #65f6cf0d;
-  border: 1px dashed #65f6cf70;
-  border-radius: 50%;
-  transform: rotate(-9deg);
+  color: var(--mint);
 }
 .mascot svg { width: 82%; height: 82%; }
 #roleIcon { width: 56px; height: 56px; color: var(--mint); stroke-width: 1.5; margin-top: auto; }
 .imposter #roleIcon, .imposter h2 { color: var(--pink); }
 .imposter { background: radial-gradient(ellipse at top, #482644, #191c34 68%); }
 #roleDetails { width: 100%; margin-bottom: auto; }
-#roleDetails div, details { background: #0a112380; border-radius: 18px; padding: 18px 10px; }
+#roleDetails div, details { background: #0a112380; border-radius: var(--radius); padding: 18px 10px; }
 #roleDetails div + div { margin-top: 8px; }
 #roleDetails small { margin: 0 0 6px; }
 #roleDetails strong { display: block; font-size: 1.28rem; line-height: 1.15; text-wrap: balance; }
-#roleDetails .secret-word-value { font-size: clamp(1.85rem, 8vw, 2.7rem); font-weight: 800; }
+#roleDetails .secret-word-value { font-size: clamp(1.85rem, 8vw, 2.7rem); font-weight: 700; }
 details { width: 100%; color: var(--mint); }
 details p { margin: 12px auto 0; }
 @media (max-width: 480px) {
@@ -341,7 +333,7 @@ details p { margin: 12px auto 0; }
   .counter { padding: 12px 9px; }
   #categorySelect { gap: 8px; }
   .tile { font-size: clamp(.75rem, 3.26vw, .92rem); }
-  .tile img { width: 42px; height: 42px; }
+  .tile img { width: 38px; height: 38px; }
   .tile svg { top: 4px; right: 4px; width: 16px; height: 16px; }
 }
 @media (max-width: 365px) {
