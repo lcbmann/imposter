@@ -3,10 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#0b1020">
+  <meta name="theme-color" content="#0f1115">
+  <meta name="description" content="A party word game for one phone. Find the player who does not know the secret word.">
+  <link rel="icon" href="icons/logo.svg">
   <title>Imposter | Party Word Game</title>
-  <link rel="stylesheet" href="style.css?v=3">
-  <script src="script.js?v=3" defer></script>
+  <link rel="stylesheet" href="style.css?v=4">
+  <script src="script.js?v=4" defer></script>
 </head>
 <body>
   <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -68,7 +70,7 @@
       <div class="start">
         <button id="startRound" class="primary">Start round<svg><use href="#arrow"/></svg></button>
       </div>
-      <footer id="appVersion">v3.0.0</footer>
+      <footer id="appVersion">v3.1.0</footer>
     </section>
 
     <section id="gameScreen" hidden>
@@ -85,19 +87,18 @@
         <button id="revealButton" class="primary"><svg><use href="#eye"/></svg>Reveal role</button>
       </div>
       <div class="playing-card" id="revealView" hidden>
-        <svg id="roleIcon" aria-hidden="true"></svg>
         <h2 id="roleHeadline"></h2>
         <div id="roleDetails"></div>
-        <p id="handoff">Read silently, then hide and pass.</p>
+        <p id="handoff"></p>
         <button id="hideButton" class="primary"></button>
       </div>
       <div class="playing-card" id="completeView" hidden>
         <p class="kicker">All roles revealed</p>
-        <h2>Time to vote</h2>
-        <p>Take turns giving one clue each without saying the secret word. Discuss who sounds suspicious, then vote one player out.</p>
+        <h2 id="firstPlayer"></h2>
+        <p>Give one clue each without saying the secret word. Talk it over, then vote one player out.</p>
         <details id="answer"><summary>Reveal the answer</summary><p></p></details>
         <button id="restartRound" class="primary">New round<svg><use href="#arrow"/></svg></button>
-        <button id="reshuffleRoles" class="secondary">Reuse word &amp; reshuffle</button>
+        <button id="reshuffleRoles" class="secondary">Same word, new roles</button>
         <button id="backToSettings" class="link">Back to setup</button>
       </div>
     </section>
@@ -128,10 +129,10 @@
     <input id="customCategoryName" type="text" maxlength="40" placeholder="Family trip">
     <label for="wordEntryInput">Words</label>
     <div class="entry">
-      <textarea rows="2" id="wordEntryInput" enterkeyhint="done" placeholder='beach sunset "ice cream"'></textarea>
+      <textarea rows="2" id="wordEntryInput" enterkeyhint="done" placeholder="beach, sunset, ice cream"></textarea>
       <button id="addWordButton" class="secondary">Add</button>
     </div>
-    <small>Press Enter to split words at spaces, commas or line breaks. Use quotes for phrases like <code>"ice cream"</code>. Add a hint with <code>"beach|sandy shore"</code>.</small>
+    <small>Put commas between words, like <code>beach, ice cream</code>. Add a hint after a bar, like <code>beach|sandy</code>.</small>
     <div id="wordChipList"></div>
     <p id="customMessage" role="status"></p>
     <button id="saveCategory" class="primary">Save category</button>
