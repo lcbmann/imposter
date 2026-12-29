@@ -200,9 +200,11 @@ input::-webkit-inner-spin-button, input::-webkit-outer-spin-button { appearance:
 input[type=checkbox] {
   appearance: none;
   margin: 0;
-  border-radius: var(--radius);
-  padding: 4px;
-  width: 48px;
+  border-radius: 12px;
+  padding: 3px;
+  width: 42px;
+  height: 24px;
+  min-height: 0;
   background: #3b414d;
   transition: background .2s;
   flex: none;
@@ -210,14 +212,14 @@ input[type=checkbox] {
 input[type=checkbox]::before {
   content: "";
   display: block;
-  background: white;
-  width: 20px;
-  height: 20px;
-  border-radius: 1px;
+  background: #fff;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
   transition: transform .2s;
 }
 input:checked { background: var(--mint); }
-input:checked::before { transform: translateX(20px); background: #04282b; }
+input:checked::before { transform: translateX(18px); }
 .start {
   position: sticky;
   bottom: 0;

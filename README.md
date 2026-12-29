@@ -1,6 +1,6 @@
 # Imposter
 
-Current version: `v3.1.0`
+Current version: `v3.1.1`
 
 A pass-the-phone party game. Crewmates see the secret word and imposters bluff. Players give clues in turn, then vote out one suspect.
 
